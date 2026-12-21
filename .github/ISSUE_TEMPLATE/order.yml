@@ -1,0 +1,53 @@
+name: "Order a project / Заказать проект"
+description: "A browser tool, document workflow or website / Браузерный инструмент, обработка документов или сайт"
+title: "Request / Заявка: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request is public.** If you would rather not show your idea, write to Telegram [@fahrad_l](https://t.me/fahrad_l) or to [levonyanfahrad@gmail.com](mailto:levonyanfahrad@gmail.com).
+
+        **Эта заявка видна всем.** Если идею не хочется показывать, напишите в Telegram [@fahrad_l](https://t.me/fahrad_l) или на [levonyanfahrad@gmail.com](mailto:levonyanfahrad@gmail.com).
+  - type: checkboxes
+    id: service
+    attributes:
+      label: "What do you need? / Что нужно?"
+      options:
+        - label: "A fast website / Быстрый сайт"
+        - label: "Image or PDF processing / Обработка изображений или PDF"
+        - label: "Local file processing in a browser / Локальная обработка файлов в браузере"
+        - label: "Tests and CI for an existing project / Тесты и CI для готового проекта"
+        - label: "Not sure yet / Пока не знаю"
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Describe the idea / Опишите идею"
+      description: "What should it do, and for whom? / Что должно делать и для кого?"
+      placeholder: "A service that... / Сервис, который..."
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: "Languages / Языки"
+      options:
+        - "One / Один"
+        - "Two / Два"
+        - "Three or more / Три и больше"
+        - "Not sure / Не знаю"
+  - type: input
+    id: existing
+    attributes:
+      label: "Is there a site or code already? / Есть ли уже сайт или код?"
+      description: "Optional. a link or a few words / Необязательно. ссылка или пара слов"
+      placeholder: "https://example.com, Next.js, WordPress... / нет"
+  - type: input
+    id: deadline
+    attributes:
+      label: "Deadline / Сроки"
+      placeholder: "In a month, by spring, no rush... / Через месяц, к весне, не горит..."
+  - type: input
+    id: contact
+    attributes:
+      label: "How to reach you / Как с вами связаться"
+      description: "Optional. Telegram or email. You can also just wait for an answer here. / Необязательно. Telegram или почта. Можно просто ждать ответа здесь."
