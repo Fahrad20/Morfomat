@@ -1,6 +1,7 @@
 name: "Order a project / Заказать проект"
 description: "A browser tool, document workflow or website / Браузерный инструмент, обработка документов или сайт"
 title: "Request / Заявка: "
+labels: ["project request"]
 body:
   - type: markdown
     attributes:
@@ -39,7 +40,7 @@ body:
     id: existing
     attributes:
       label: "Is there a site or code already? / Есть ли уже сайт или код?"
-      description: "Optional. a link or a few words / Необязательно. ссылка или пара слов"
+      description: "Optional: a link or a few words / Необязательно: ссылка или пара слов"
       placeholder: "https://example.com, Next.js, WordPress... / нет"
   - type: input
     id: deadline
@@ -50,4 +51,4 @@ body:
     id: contact
     attributes:
       label: "How to reach you / Как с вами связаться"
-      description: "Optional. Telegram or email. You can also just wait for an answer here. / Необязательно. Telegram или почта. Можно просто ждать ответа здесь."
+      description: "Optional: Telegram or email. You can also just wait for an answer here. / Необязательно: Telegram или почта. Можно просто ждать ответа здесь."

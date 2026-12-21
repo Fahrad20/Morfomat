@@ -1,16 +1,17 @@
 name: "Question / Вопрос"
 description: "Ask about Morfomat or project work / О Morfomat или разработке на заказ"
-title: "Question / Вопрос — "
+title: "Question / Вопрос: "
+labels: ["question"]
 body:
   - type: markdown
     attributes:
       value: |
         This question will be public. Keep personal files and private details out of it. For a private conversation, use [Telegram](https://t.me/fahrad_l) or [email](mailto:levonyanfahrad@gmail.com).
 
-        Вопрос будет виден всем. Не прикладывай личные файлы и не указывай конфиденциальные данные. Для личного разговора есть [Telegram](https://t.me/fahrad_l) и [почта](mailto:levonyanfahrad@gmail.com).
+        Вопрос будет виден всем. Не прикладывайте личные файлы и не указывайте конфиденциальные данные. Для личного разговора есть [Telegram](https://t.me/fahrad_l) и [почта](mailto:levonyanfahrad@gmail.com).
   - type: textarea
     id: question
     attributes:
-      label: "Your question / Твой вопрос"
+      label: "Your question / Ваш вопрос"
     validations:
       required: true
