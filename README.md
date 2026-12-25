@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" width="100%" alt="Morfomat. Compare an HEIC photo with the JPG saved on your device.">
 </h1>
 
-<h3 align="center">Turn iPhone photos into JPGs, fit a scan into 100 KB or put a trip’s receipts into one PDF.</h3>
+<h3 align="center">Turn iPhone photos into JPGs, put a trip’s receipts into one PDF or make a MOV open as an MP4.</h3>
 
 <p align="center">
   Free to use · No account required · English and Russian · Desktop and mobile
@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="#tools">Tools</a> ·
+  <a href="#video-and-sound">Video and sound</a> ·
   <a href="#png-to-svg">PNG to SVG</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
@@ -43,8 +44,17 @@ A photo of a receipt, a boarding pass saved as a screenshot and a hotel invoice 
 | **Prepare a portrait** | Line up the face with the template guides, then save a single photo or a sheet for printing. |
 | **Edit an image** | Crop a circle, change the dimensions, strip GPS metadata or make a favicon. |
 | **Work with PDFs** | Combine photos and documents, split a file, delete or rotate pages, compress scans or export pages as JPG or PNG. |
+| **Convert and trim videos** | Turn MOV, MKV and WebM into MP4, keep one part of a recording, fit a video into 25 MB or make a GIF. |
+| **Get the sound** | Save a video’s sound as MP3 or convert between MP3, M4A, WAV, FLAC and OGG. |
+| **Copy text from a picture** | Read a screenshot or a photo of a printed page in English or Russian. |
 
 **Working through a whole folder?** Add up to 200 images on a computer or 50 on a phone. Save individual results or download a ZIP.
+
+## Video and sound
+
+A MOV from an iPhone and an MP4 often hold video in the same format. Morfomat moves it from one container to the other without encoding it again: a **91.8 MB, 60-second 4K video** took 0.7 seconds in Chrome on 24 December 2026, and its frames stayed the same.
+
+Other jobs do need encoding, such as fitting a video into a messenger’s limit. The browser’s own video encoder does that work, so what a tool can do depends on the browser. When the browser can’t make a format, the page says so before you add a file.
 
 ## PNG to SVG
 
@@ -70,6 +80,8 @@ The browser downloads the tool and the codecs it needs. The original file, its n
 | **Processing** | Web Workers handle batches. The scheduler estimates memory use from image dimensions before starting another job. |
 | **Images** | WebAssembly codecs load on demand. libheif reads HEIC, LibRaw develops camera files and VTracer traces artwork. |
 | **Documents** | PDF.js reads and renders pages. A dedicated PDF writer puts pictures onto pages with the chosen size and margins. |
+| **Video and sound** | WebCodecs decodes and encodes with the browser’s own codecs, and Mediabunny reads and writes the containers. LAME makes MP3s. |
+| **Text** | Tesseract runs as WebAssembly and reads English and Russian. |
 
 ## Benchmarks
 
@@ -85,13 +97,23 @@ The browser downloads the tool and the codecs it needs. The original file, its n
 
 Measured on a MacBook Pro with an M1 Pro chip on 28 November 2026. Each run started on a fresh page and ended when the download was ready. Codecs came from a local server. Network speed and device memory can change these times.
 
-**Build snapshot · 20 December 2026**
+| Video and text | Chrome | WebKit |
+|---|---:|---:|
+| MOV to MP4 without re-encoding, 91.8 MB | 0.7 s | 1.0 s |
+| Cut out 10 seconds, exact to the frame | 11.5 s | 11.3 s |
+| First 5 seconds to a GIF, 480 pixels wide | 4.8 s | 6.3 s |
+| Fit the whole video into 25 MB | 20.1 s | 21.8 s |
+| Text from a printed notice, 648 × 276 | 0.62 s | 0.58 s |
 
-60 tool pages per language · 156 pages across both languages · 795 unit tests passed in 61 files.
+Measured on the same computer on 24 December 2026, the first run on a fresh page. The video is a macOS wallpaper: 60 seconds, 3840 × 2160, 240 frames per second, no sound. The text row ran in Chromium.
+
+**Build snapshot · 25 December 2026**
+
+79 tool pages and 12 guides per language · 198 pages across both languages · 1,286 unit tests passed in 105 files · more than 1,700 browser test runs passed in Chromium, WebKit, Firefox and an iPhone profile, all on one Mac.
 
 ## Order a project
 
-I build browser tools for teams that handle photos and documents. For example, a job application portal can check a portrait’s proportions, crop it and fit it to the form’s file limit before the applicant submits it.
+I build browser tools for teams that handle photos, documents and video. For example, a job application portal can check a portrait’s proportions, crop it and fit it to the form’s file limit before the applicant submits it.
 
 Send me the input format, a description of the result and any size or privacy requirements. I’ll suggest a first version and estimate the work. A description is enough to start. Keep sensitive files private.
 
