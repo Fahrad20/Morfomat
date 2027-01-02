@@ -27,7 +27,7 @@
 </p>
 
 > [!NOTE]
-> **This repository is a portfolio showcase.** Morfomat is in development and has not opened to the public yet. The application source is private. The illustrations below show how it works.
+> **This repository is a portfolio showcase.** Morfomat is live at [morfomat.com](https://morfomat.com). The application source is private. The illustrations below show how it works.
 
 ## Tools
 
